@@ -1,0 +1,44 @@
+family,key,template
+Bare/minimal,bare,{concept}
+Bare/minimal,bare_period,{concept}.
+Bare/minimal,bare_article,a {concept}
+Generic visual,photo,a photo of {concept}
+Generic visual,photo_article,a photo of a {concept}
+Generic visual,image,an image of {concept}
+Generic visual,picture,a picture of {concept}
+Generic visual,screenshot,a screenshot of {concept}
+Generic visual,photo_cropped,a cropped photo of {concept}
+Generic visual,photo_lowres,a low resolution photo of {concept}
+Generic visual,photo_bright,a bright photo of {concept}
+Video/temporal,video,a video of {concept}
+Video/temporal,video_showing,a video showing {concept}
+Video/temporal,this_video_shows,this video shows {concept}
+Video/temporal,paper,"this video shows ""{concept}"""
+Video/temporal,video_frame,a video frame of {concept}
+Video/temporal,clip,a clip of {concept}
+Video/temporal,footage,footage of {concept}
+Video/temporal,recording,a recording of {concept}
+Gameplay,gameplay,gameplay showing {concept}
+Gameplay,gameplay_screenshot,a gameplay screenshot of {concept}
+Gameplay,videogame_screenshot,a video game screenshot of {concept}
+Gameplay,ingame_footage,in-game footage of {concept}
+Gameplay,fp_game_view,a first person game view of {concept}
+Gameplay,game_scene,a game scene with {concept}
+Gameplay,esports_footage,esports footage of {concept}
+Gameplay,fps_screenshot,a first person shooter screenshot showing {concept}
+CS2-specific,cs_screenshot,a Counter-Strike gameplay screenshot showing {concept}
+CS2-specific,cs_fp_scene,a first person Counter-Strike scene with {concept}
+CS2-specific,cs_footage,gameplay footage of {concept}
+CS2-specific,cs2_match,a Counter-Strike 2 match showing {concept}
+CS2-specific,cs2_round,a CS2 round with {concept}
+CS2-specific,cs_pro_match,a professional Counter-Strike match showing {concept}
+Caption/declarative,there_is,there is {concept}
+Caption/declarative,scene_contains,the scene contains {concept}
+Caption/declarative,this_is,this is {concept}
+Caption/declarative,example_of,an example of {concept}
+Caption/declarative,is_visible,{concept} is visible
+Caption/declarative,showing,showing {concept}
+Instruction/question,what_happening,what is happening: {concept}
+Instruction/question,describe_scene,describe the scene: {concept}
+Instruction/question,caption,caption: {concept}
+Instruction/question,scene_description,scene description: {concept}

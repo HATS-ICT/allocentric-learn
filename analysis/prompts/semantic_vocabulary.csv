@@ -1,0 +1,251 @@
+group,category,concept
+self,self_visual,first person view
+self,self_visual,first person shooter perspective
+self,self_visual,my point of view
+self,self_visual,what I see in front of me
+self,self_visual,my hands holding a weapon
+self,self_visual,my gun in frame
+self,self_visual,holding a rifle
+self,self_visual,holding a pistol
+self,self_visual,reloading my weapon
+self,self_visual,switching weapons
+self,self_visual,my crosshair on screen
+self,self_visual,aiming down sights
+self,self_visual,looking through scope
+self,self_visual,my health bar
+self,self_visual,my ammo count
+self,self_movement,I am running
+self,self_movement,I am walking slowly
+self,self_movement,I am sprinting
+self,self_movement,I am crouching
+self,self_movement,I am jumping
+self,self_movement,I am standing still
+self,self_movement,I am moving forward
+self,self_movement,I am moving backward
+self,self_movement,moving at high speed
+self,self_movement,moving cautiously
+self,self_movement,stopped completely
+self,self_movement,quick movement
+self,self_actions,I am shooting
+self,self_actions,I am about to fire
+self,self_actions,I am taking aim
+self,self_actions,I am throwing a grenade
+self,self_actions,I am planting the bomb
+self,self_actions,I am checking angles
+self,self_actions,I am clearing a room
+self,self_actions,I am watching a doorway
+self,self_actions,I am camping a position
+self,self_actions,I am throwing a flashbang
+self,self_actions,I am throwing smoke
+self,self_actions,I am throwing molotov
+self,self_actions,I am using utility
+self,self_state,I am in danger
+self,self_state,I am safe
+self,self_state,I am exposed
+self,self_state,I am hidden
+self,self_state,I am vulnerable
+self,self_state,I am protected
+self,self_state,I am surrounded
+self,self_state,I am in a good position
+self,self_state,I am trapped
+self,self_state,I am outnumbered
+teammate,teammate_presence,teammate visible
+teammate,teammate_presence,teammates nearby
+teammate,teammate_presence,teammate in frame
+teammate,teammate_presence,ally player on screen
+teammate,teammate_presence,friendly player visible
+teammate,teammate_presence,multiple teammates visible
+teammate,teammate_presence,teammate in the distance
+teammate,teammate_presence,teammate close by
+teammate,teammate_presence,one teammate visible
+teammate,teammate_presence,two teammates visible
+teammate,teammate_presence,three teammates visible
+teammate,teammate_presence,four teammates visible
+teammate,teammate_presence,full team present
+teammate,teammate_actions,teammate is running
+teammate,teammate_actions,teammate is crouching
+teammate,teammate_actions,teammate is holding position
+teammate,teammate_actions,teammate is advancing
+teammate,teammate_actions,teammate is retreating
+teammate,teammate_actions,teammate is shooting
+teammate,teammate_actions,teammate is in a firefight
+teammate,teammate_actions,teammate is engaging enemy
+teammate,teammate_actions,teammate is taking fire
+teammate,teammate_actions,teammate got a kill
+teammate,teammate_actions,teammate died
+teammate,teammate_actions,teammate is covering me
+teammate,teammate_actions,teammate is watching flank
+teammate,teammate_actions,teammate is throwing utility
+teammate,teammate_coordination,teammates working together
+teammate,teammate_coordination,coordinated team push
+teammate,teammate_coordination,team executing strategy
+teammate,teammate_coordination,teammates stacking a site
+teammate,teammate_coordination,team split across map
+teammate,teammate_coordination,teammates regrouping
+teammate,teammate_coordination,trading kills with teammate
+teammate,teammate_coordination,teammates covering angles
+teammate,teammate_coordination,teammates crossfire setup
+teammate,teammate_coordination,teammate holding bombsite
+teammate,teammate_coordination,teammates on same site
+teammate,teammate_coordination,teammates spread out
+teammate,teammate_coordination,teammate in position
+teammate,teammate_coordination,teammate flanking
+teammate,teammate_state,teammates are alive
+teammate,teammate_state,teammate just died
+teammate,teammate_state,teammate is last alive
+teammate,teammate_state,teammates are winning
+teammate,teammate_state,teammates are losing
+teammate,teammate_state,team has numbers advantage
+teammate,teammate_state,team is outnumbered
+teammate,teammate_state,team morale is high
+teammate,teammate_state,team is struggling
+enemy,enemy_presence,enemy visible
+enemy,enemy_presence,enemy player spotted
+enemy,enemy_presence,hostile in sight
+enemy,enemy_presence,opponent on screen
+enemy,enemy_presence,enemy in frame
+enemy,enemy_presence,enemy in the distance
+enemy,enemy_presence,enemy up close
+enemy,enemy_presence,enemy behind cover
+enemy,enemy_presence,enemy exposed
+enemy,enemy_presence,one enemy visible
+enemy,enemy_presence,two enemies visible
+enemy,enemy_presence,multiple enemies
+enemy,enemy_presence,enemy team present
+enemy,enemy_presence,enemies everywhere
+enemy,enemy_presence,no enemies visible
+enemy,enemy_presence,enemy hiding
+enemy,enemy_actions,enemy is running
+enemy,enemy_actions,enemy is pushing
+enemy,enemy_actions,enemy is retreating
+enemy,enemy_actions,enemy is rotating
+enemy,enemy_actions,enemy is flanking
+enemy,enemy_actions,enemy is rushing
+enemy,enemy_actions,enemy is sneaking
+enemy,enemy_actions,enemy is shooting at me
+enemy,enemy_actions,enemy is aiming at me
+enemy,enemy_actions,enemy is throwing utility
+enemy,enemy_actions,enemy is planting bomb
+enemy,enemy_actions,enemy is defusing bomb
+enemy,enemy_actions,enemy got a kill
+enemy,enemy_actions,enemy died
+enemy,enemy_threat,enemy threat nearby
+enemy,enemy_threat,dangerous enemy position
+enemy,enemy_threat,enemy has advantage
+enemy,enemy_threat,enemy is vulnerable
+enemy,enemy_threat,enemy is dangerous
+enemy,enemy_threat,enemy is weak
+enemy,enemy_threat,enemy is strong
+enemy,enemy_threat,enemy in power position
+enemy,enemy_threat,enemy caught off guard
+enemy,enemy_threat,enemy is camping
+enemy,enemy_threat,enemy is holding angle
+enemy,enemy_threat,enemy is peeking
+enemy,enemy_threat,enemy is baiting
+enemy,enemy_threat,enemy is lurking
+enemy,enemy_threat,enemy aggression
+enemy,enemy_threat,enemy playing passive
+enemy,enemy_threat,enemy is reloading
+enemy,enemy_threat,enemy is distracted
+enemy,enemy_threat,enemy is isolated
+enemy,enemy_threat,enemy team coordinating
+global,bomb_state,bomb is planted
+global,bomb_state,bomb not planted yet
+global,bomb_state,bomb is being planted
+global,bomb_state,bomb is being defused
+global,bomb_state,bomb is about to explode
+global,bomb_state,bomb timer running
+global,bomb_state,bomb at A site
+global,bomb_state,bomb at B site
+global,bomb_state,bomb dropped on ground
+global,bomb_state,carrying the bomb
+global,round_state,round just started
+global,round_state,early round
+global,round_state,mid round
+global,round_state,late round
+global,round_state,round is almost over
+global,round_state,round ending soon
+global,round_state,overtime round
+global,round_state,match point
+global,round_state,round is being won
+global,round_state,round is being lost
+global,round_state,close round
+global,round_state,one-sided round
+global,round_state,comeback happening
+global,round_state,clutch situation
+global,combat_state,active combat
+global,combat_state,firefight in progress
+global,combat_state,intense gunfight
+global,combat_state,shots being fired
+global,combat_state,explosions happening
+global,combat_state,chaotic battle
+global,combat_state,quiet moment
+global,combat_state,calm before storm
+global,combat_state,lull in action
+global,combat_state,kills happening
+global,combat_state,players dying
+global,combat_state,trade kills
+global,combat_state,multi-kill
+global,combat_state,ace in progress
+global,economy_state,eco round
+global,economy_state,full buy round
+global,economy_state,force buy round
+global,economy_state,saving money
+global,economy_state,team is broke
+global,economy_state,team has money
+global,economy_state,expensive weapons visible
+global,economy_state,pistol round
+global,economy_state,anti-eco round
+global,economy_state,half buy round
+global,economy_state,low economy
+global,economy_state,high economy
+spatial,map_locations,bombsite A
+spatial,map_locations,bombsite B
+spatial,map_locations,middle area
+spatial,map_locations,spawn area
+spatial,map_locations,connector area
+spatial,map_locations,main entrance
+spatial,map_locations,back entrance
+spatial,map_locations,sniper nest
+spatial,map_locations,heaven position
+spatial,map_locations,hell position
+spatial,environment_type,indoor area
+spatial,environment_type,outdoor area
+spatial,environment_type,enclosed space
+spatial,environment_type,open space
+spatial,environment_type,corridor or hallway
+spatial,environment_type,large room
+spatial,environment_type,small room
+spatial,environment_type,narrow passage
+spatial,environment_type,wide area
+spatial,environment_type,near a wall
+spatial,environment_type,behind cover
+spatial,environment_type,near a box
+spatial,environment_type,on stairs
+spatial,environment_type,near a door
+spatial,environment_type,near a window
+spatial,environment_type,under an arch
+spatial,environment_type,in a corner
+spatial,tactical_positions,defensive position
+spatial,tactical_positions,offensive position
+spatial,tactical_positions,power position
+spatial,tactical_positions,weak position
+spatial,tactical_positions,exposed position
+spatial,tactical_positions,safe position
+spatial,tactical_positions,chokepoint
+spatial,tactical_positions,crossfire position
+spatial,tactical_positions,good cover available
+spatial,tactical_positions,no cover nearby
+spatial,tactical_positions,partial cover
+spatial,tactical_positions,head glitch spot
+spatial,tactical_positions,one-way angle
+spatial,visibility_conditions,well lit area
+spatial,visibility_conditions,dark area
+spatial,visibility_conditions,shadowy corner
+spatial,visibility_conditions,bright outdoor
+spatial,visibility_conditions,dim indoor
+spatial,visibility_conditions,smoke blocking view
+spatial,visibility_conditions,flash effect
+spatial,visibility_conditions,clear visibility
+spatial,visibility_conditions,obstructed view
+spatial,visibility_conditions,long sightline
