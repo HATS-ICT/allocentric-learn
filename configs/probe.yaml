@@ -1,0 +1,22 @@
+# Feature extraction (scripts/extract.py) and linear probes (scripts/probe.py) for one split.
+# Override any key with key=value.
+data_root: data                       # <data_root>/<map>/labels/<labels>/<task>.csv
+map: mirage
+labels: all_tasks_matchheldout_v1     # all_tasks for the retained round split
+tasks: [benchmark, matched]           # task names or groups of allocentric.tasks.GROUPS
+features: outputs/features/${map}_${labels}
+seed: 42                              # seed of the 20-epoch probe and of the V-JEPA2 pooler
+threads: 24
+
+# scripts/extract.py
+backbone: siglip2                     # clip | siglip2 | dinov2 | vjepa2
+checkpoints: {unadapted: null}        # encoder name -> model.pt of scripts/train.py, null: unadapted
+shard: 0
+num_shards: 1
+batch_size: 32
+num_workers: 8
+
+# scripts/probe.py
+encoder: unadapted
+families: [converged, historical]     # converged probes and the 20-epoch probe
+out: outputs/probes/${map}_${labels}/${encoder}
