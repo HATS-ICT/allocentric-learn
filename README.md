@@ -2,8 +2,6 @@
 
 **Multi-Ego Contrastive Perceptual Alignment from Coordinated Behavior**
 
-Yunzhe Wang, Soham Hans, Volkan Ustun (USC Institute for Creative Technologies). ICLR 2027.
-
 [![Paper](https://img.shields.io/badge/arXiv-TODO--ARXIV-b31b1b.svg)](https://arxiv.org/abs/TODO-ARXIV)
 [![Project](https://img.shields.io/badge/Project-page-1f6feb.svg)](https://hats-ict.github.io/allocentric-shift/)
 [![Dataset](https://img.shields.io/badge/Dataset-X--EGO--CS-ffcc00.svg)](https://huggingface.co/datasets/wangyz1999/X-EGO-CS)
