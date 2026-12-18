@@ -1,0 +1,17 @@
+# Ablation (2) of Sec. 6 (Table 4a, large-batch row): one loss over 1,024 videos, formed by 16
+# cached microbatches of 64 clips, which gives about 2,600 updates in 40 epochs. These runs
+# used fused AdamW without gradient clipping.
+out_dir: runs/large_batch/${name}_s${seed}
+
+data:
+  batch_unit: videos
+  batch_size: 64
+  num_workers: 8
+  persistent_workers: true
+
+train:
+  grad_accum: 1
+  microbatches_per_loss: 16
+  clip_grad_norm: null
+  fused_adamw: true
+  val_fraction: 1.0

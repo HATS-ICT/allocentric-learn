@@ -1,0 +1,11 @@
+# 33-task benchmark of Sec. 5.1-5.2 (Tables 2-3): synchronized teammates on the round split
+# of Mirage, seed 42, with the loader batch and accumulation of Table 15 for this encoder.
+seed: 42
+out_dir: runs/round_split/${model.backbone}
+data:
+  groups: contrastive.csv
+  batch_size: 4
+model:
+  backbone: dinov2
+train:
+  grad_accum: 10

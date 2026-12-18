@@ -1,0 +1,5 @@
+# Single-view adaptation (Sec. 6): each group repeats one clip, so positives are two
+# augmentations of the same view. Group sizes match synchronized teammates.
+name: single_view
+data:
+  positives: single_view

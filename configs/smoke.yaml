@@ -1,0 +1,12 @@
+# CPU smoke test: one short epoch on a few groups of one or two matches (docs/training.md).
+out_dir: runs/smoke
+data:
+  groups: contrastive_smoke.csv
+  batch_size: 2
+  num_workers: 0
+train:
+  epochs: 1
+  grad_accum: 2
+  warmup_steps: 1
+  val_fraction: 1.0
+  log_every: 1

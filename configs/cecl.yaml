@@ -1,0 +1,39 @@
+# CECL with SigLIP2 on Mirage: synchronized teammates on the match-held-out split (26/9/9
+# matches) in the benchmark regime of Table 4a and Appendix L. The settings follow Tables 14-15:
+# last three blocks trainable, frame averaging, one-hidden-layer projector, 10 synchronized
+# groups per loss, 4-step gradient accumulation, clipping at 1.0, AdamW at 1e-4 with cosine
+# decay, and 40 epochs (17,200 updates).
+name: synchronized
+seed: 1
+out_dir: runs/${name}_s${seed}
+
+data:
+  root: data                               # <data_root>, which holds <map>/ (docs/data.md)
+  map: mirage
+  groups: contrastive_matchheldout_v1.csv  # CSV in <data_root>/<map>/labels/
+  positives: synchronized                  # synchronized | single_view | manifest
+  batch_unit: groups                       # groups: whole groups | videos: a clip budget
+  batch_size: 10
+  num_workers: 12                          # a seed fixes the tube masks for this worker count
+  persistent_workers: false
+
+model:
+  backbone: siglip2                        # clip | siglip2 | dinov2 | vjepa2
+  trainable_blocks: 3
+  proj_dim: 768
+  logit_scale_init: 10.0
+  logit_bias_init: -3.0
+
+train:
+  epochs: 40
+  max_steps: null
+  grad_accum: 4
+  microbatches_per_loss: 1
+  clip_grad_norm: 1.0
+  lr: 1.0e-4
+  weight_decay: 0.01
+  fused_adamw: false
+  warmup_steps: 500
+  min_lr_ratio: 0.1
+  val_fraction: 0.25                       # validation loss is logged for monitoring only
+  log_every: 10

@@ -1,0 +1,6 @@
+# Pseudo-teams (Sec. 6): clips from other rounds matched on side and 10-second phase, with the
+# clips and group sizes of synchronized teammates. Build the groups with scripts/make_pairs.py.
+name: pseudo_team
+data:
+  groups: pseudo_team_s${seed}.csv
+  positives: manifest

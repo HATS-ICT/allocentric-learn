@@ -1,0 +1,9 @@
+# Time-shifted teammates (Appendix L): distinct teammates of the same round observed 10-20 s
+# apart. The update count is held at that of synchronized teammates. Build the groups with
+# scripts/make_pairs.py.
+name: time_shift
+data:
+  groups: time_shift_s${seed}.csv
+  positives: manifest
+train:
+  max_steps: 17200

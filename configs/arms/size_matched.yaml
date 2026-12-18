@@ -1,0 +1,9 @@
+# Size-matched synchronized control (Appendix L): synchronized subgroups with exactly the group
+# sizes and clip count of the time-shifted teammates of the same seed. Build the groups with
+# scripts/make_pairs.py.
+name: size_matched
+data:
+  groups: size_matched_s${seed}.csv
+  positives: manifest
+train:
+  max_steps: 17200
