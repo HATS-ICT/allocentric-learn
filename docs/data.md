@@ -42,6 +42,10 @@ python scripts/download.py --map mirage --split round       # rows of the round 
 python scripts/download.py --map mirage --no-video          # labels, splits, offsets and metadata
 ```
 
+The Hub rate-limits anonymous downloads, and `time_offset.json` alone takes about a thousand small
+files. Log in once with `hf auth login` for a higher limit. The script waits out rate limits and
+skips files that are already in the local cache, so an interrupted run can simply be restarted.
+
 Raw videos land in `<out>/raw/<map>/video/`. The Mirage labels were built from the match metadata
 at dataset revision `c0d92695363df39791f6b7b176fb50f9278f1489`, which the script pins.
 

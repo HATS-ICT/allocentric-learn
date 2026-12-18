@@ -18,11 +18,14 @@ import csv
 import hashlib
 import json
 import logging
+import re
 import shutil
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from huggingface_hub import hf_hub_download, snapshot_download
+from huggingface_hub.errors import HfHubHTTPError
 
 log = logging.getLogger("download")
 
@@ -46,6 +49,22 @@ OFFSET_FIELDS = (
 )
 
 
+def hub(fn, *args, **kwargs):
+    """Call a Hub download function and wait out rate limits (HTTP 429). A retry skips the files
+    that are already in the local cache."""
+    for _ in range(30):
+        try:
+            return fn(*args, **kwargs)
+        except HfHubHTTPError as e:
+            if e.response is None or e.response.status_code != 429:
+                raise
+            reset = re.search(r"t=(\d+)", e.response.headers.get("RateLimit", ""))
+            wait = int(reset.group(1)) + 1 if reset else 60
+            log.info("rate limited by the Hub, retrying in %d s (see `hf auth login`)", wait)
+            time.sleep(wait)
+    raise SystemExit("still rate limited by the Hub after 30 retries")
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -57,7 +76,9 @@ def sha256(path: Path) -> str:
 def fetch_benchmark(map_name: str, out: Path, revision: str) -> Path:
     """Copy ``benchmark/<map>/`` into ``<out>/<map>/`` and verify every file's sha256."""
     patterns = [f"benchmark/{map_name}/*", "benchmark/SHA256SUMS"]
-    root = snapshot_download(REPO, repo_type="dataset", revision=revision, allow_patterns=patterns)
+    root = hub(
+        snapshot_download, REPO, repo_type="dataset", revision=revision, allow_patterns=patterns
+    )
     snap = Path(root) / "benchmark"
     if not (snap / map_name).is_dir():
         raise SystemExit(f"benchmark/{map_name} is not in {REPO}@{revision}")
@@ -105,7 +126,9 @@ def fetch_offsets(map_dir: Path, revision: str) -> None:
     labels = map_dir / "labels"
     matches = sorted({r["match_id"] for g, _ in LABELS.values() for r in read_rows(labels / g)})
     patterns = [f"align/match={m}/*" for m in matches]
-    root = snapshot_download(REPO, repo_type="dataset", revision=revision, allow_patterns=patterns)
+    root = hub(
+        snapshot_download, REPO, repo_type="dataset", revision=revision, allow_patterns=patterns
+    )
     offsets = {}
     for m in matches:
         players: dict[str, dict] = {}
@@ -127,7 +150,7 @@ def fetch_metadata(map_dir: Path, match_ids: set[str], revision: str) -> None:
     rev = METADATA_REVISION if map_dir.name == "mirage" else revision
     (map_dir / "metadata").mkdir(exist_ok=True)
     for m in sorted(match_ids):
-        src = hf_hub_download(REPO, f"metadata/{m}.json", repo_type="dataset", revision=rev)
+        src = hub(hf_hub_download, REPO, f"metadata/{m}.json", repo_type="dataset", revision=rev)
         shutil.copyfile(src, map_dir / "metadata" / f"{m}.json")
 
 
@@ -136,7 +159,7 @@ def fetch_videos(clips: set, raw_dir: Path, revision: str, workers: int) -> None
     log.info("fetching %d raw round videos into %s", len(paths), raw_dir)
 
     def get(path: str) -> None:
-        hf_hub_download(REPO, path, repo_type="dataset", revision=revision, local_dir=raw_dir)
+        hub(hf_hub_download, REPO, path, repo_type="dataset", revision=revision, local_dir=raw_dir)
 
     with ThreadPoolExecutor(workers) as pool:
         for i, _ in enumerate(pool.map(get, paths), 1):
